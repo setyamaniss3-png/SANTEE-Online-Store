@@ -1,0 +1,72 @@
+
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    html, html[data-theme="light"], html[data-theme="dark"] {
+        --primary: #596329;
+        --secondary: #343B0B;
+        --accent: #E8EDDC;
+        --header-color: #E8EDDC;
+        --header-branding-color: #E8EDDC;
+        --header-bg: #343B0B;
+        --body-bg: #E8EDDC;
+        --body-fg: #343B0B;
+        --body-quiet-color: #596329;
+        --body-loud-color: #343B0B;
+        --link-fg: #596329;
+        --link-hover-color: #343B0B;
+        --breadcrumbs-bg: #596329;
+        --breadcrumbs-fg: #E8EDDC;
+        --button-bg: #596329;
+        --button-hover-bg: #343B0B;
+        --default-button-bg: #343B0B;
+        --default-button-hover-bg: #596329;
+        --darkened-bg: #D9E2C9;
+        --selected-bg: #D9E2C9;
+        --selected-row: #D6E4C2;
+        --hairline-color: #CBD5BC;
+        --border-color: #B9C5A8;
+    }
+
+    #header {
+        padding: 15px 30px;
+    }
+
+    .module {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .module caption,
+    .module h2 {
+        background: #596329;
+        color: white;
+    }
+
+    .santee-brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .santee-brand img {
+        height: 65px;
+        width: auto;
+    }
+
+    .santee-brand span {
+        font-size: 23px;
+        color: #E8EDDC;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<a href="{% url 'admin:index' %}" class="santee-brand">
+    <img src="{% static 'toko/images/logo.png' %}" alt="SANTEE">
+    <span>Administrator SANTEE</span>
+</a>
+{% endblock %}

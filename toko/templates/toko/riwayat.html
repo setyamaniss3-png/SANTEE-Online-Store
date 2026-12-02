@@ -1,0 +1,442 @@
+{% load l10n %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pesanan - SANTEE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f7ed;
+            color: #343b0b;
+        }
+
+        nav {
+            background: #343b0b;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .judul p {
+            color: #777;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .header-pesanan {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .tanggal {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .menunggu {
+            background: #fff0c2;
+            color: #956800;
+        }
+
+        .diterima {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .diproses {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .selesai {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .dibatalkan {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 25px 0;
+            padding: 20px 10px;
+            background: #f8f9ef;
+            border-radius: 15px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .lingkaran {
+            width: 35px;
+            height: 35px;
+            background: #ddd;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step.aktif {
+            color: #343b0b;
+            font-weight: bold;
+        }
+
+        .step.aktif .lingkaran {
+            background: #648321;
+        }
+
+        .detail {
+            padding: 15px 0;
+            line-height: 1.7;
+        }
+
+        .total {
+            background: #edf0d9;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .notifikasi {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .kosong {
+            text-align: center;
+            background: white;
+            padding: 50px 20px;
+            border-radius: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #343b0b;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #596329;
+        }
+
+        .btn-refresh {
+            background: #e6ebc8;
+            color: #343b0b;
+        }
+
+        .keterangan {
+            background: #f8f9ef;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #343b0b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 18px;
+            }
+
+            .step {
+                font-size: 11px;
+            }
+
+            .lingkaran {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SANTEE</div>
+
+        <a href="{% url 'katalog' %}">
+            Kembali ke Toko
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <div class="judul">
+            <h1>Riwayat Pesanan</h1>
+
+            <p>
+                Pantau pesanan minuman favoritmu.
+            </p>
+
+            <a href="{% url 'riwayat' %}"
+               class="btn btn-refresh">
+                Perbarui Status
+            </a>
+        </div>
+
+        {% for message in messages %}
+
+            <div class="notifikasi">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {% for item in pesanan %}
+
+            <div class="card">
+
+                <div class="header-pesanan">
+
+                    <div>
+                        <strong>Pesanan #{{ item.id }}</strong>
+
+                        <p class="tanggal">
+                            {{ item.tanggal_pesanan|date:"d/m/Y H:i" }}
+                        </p>
+                    </div>
+
+                    <span class="status {{ item.status }}">
+                        {{ item.get_status_display }}
+                    </span>
+
+                </div>
+
+                {% if item.status != 'dibatalkan' %}
+
+                <div class="tracking">
+
+                    <div class="step aktif">
+                        <div class="lingkaran">1</div>
+                        Menunggu
+                    </div>
+
+                    <div class="step {% if item.status == 'diterima' or item.status == 'diproses' or item.status == 'selesai' %}aktif{% endif %}">
+                        <div class="lingkaran">2</div>
+                        Diterima
+                    </div>
+
+                    <div class="step {% if item.status == 'diproses' or item.status == 'selesai' %}aktif{% endif %}">
+                        <div class="lingkaran">3</div>
+                        Diproses
+                    </div>
+
+                    <div class="step {% if item.status == 'selesai' %}aktif{% endif %}">
+                        <div class="lingkaran">4</div>
+                        Selesai
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                <div class="keterangan">
+
+                    {% if item.status == 'menunggu' %}
+
+                        Pesananmu sedang menunggu
+                        konfirmasi dari admin SANTEE.
+
+                    {% elif item.status == 'diterima' %}
+
+                        Pesananmu sudah diterima
+                        oleh admin SANTEE.
+
+                    {% elif item.status == 'diproses' %}
+
+                        Minuman favoritmu sedang
+                        disiapkan. Mohon tunggu ya!
+
+                    {% elif item.status == 'selesai' %}
+
+                        Pesananmu telah selesai.
+                        Terima kasih sudah memesan
+                        di SANTEE!
+
+                    {% elif item.status == 'dibatalkan' %}
+
+                        Pesanan ini telah dibatalkan.
+
+                    {% endif %}
+
+                </div>
+
+                <div class="detail">
+
+                    <h2>{{ item.nama_produk }}</h2>
+
+                    <p>
+                        Jumlah:
+                        <span class="angka"
+                              data-angka="{{ item.jumlah|unlocalize }}">
+                            {{ item.jumlah }}
+                        </span> cup
+                    </p>
+
+                    <p>
+                        Harga satuan:
+                        <span class="rupiah"
+                              data-angka="{{ item.harga_satuan|unlocalize }}">
+                            Rp{{ item.harga_satuan }}
+                        </span>
+                    </p>
+
+                    <p>
+                        Penerima:
+                        {{ item.nama_penerima }}
+                    </p>
+
+                    <p>
+                        Nomor HP:
+                        {{ item.nomor_hp }}
+                    </p>
+
+                    <p>
+                        Alamat:
+                        {{ item.alamat }}
+                    </p>
+
+                </div>
+
+                <div class="total">
+                    Total:
+
+                    <span class="rupiah"
+                          data-angka="{{ item.total_harga|unlocalize }}">
+                        Rp{{ item.total_harga }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="kosong">
+
+                <h2>Belum Ada Pesanan</h2>
+
+                <p>
+                    Yuk, pesan minuman favoritmu sekarang!
+                </p>
+
+                <a href="{% url 'katalog' %}"
+                   class="btn">
+                    Lihat Menu
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+        <a href="{% url 'katalog' %}" class="btn">
+            Belanja Lagi
+        </a>
+
+    </div>
+
+    <footer>
+        SANTEE — Minum Teh, Saatnya Santee.
+    </footer>
+
+    <script>
+
+        document.querySelectorAll(".rupiah").forEach(function(el) {
+            const angka = Number(el.dataset.angka);
+
+            el.textContent =
+                "Rp" + angka.toLocaleString("id-ID");
+        });
+
+        document.querySelectorAll(".angka").forEach(function(el) {
+            const angka = Number(el.dataset.angka);
+
+            el.textContent =
+                angka.toLocaleString("id-ID");
+        });
+
+    </script>
+
+</body>
+</html>

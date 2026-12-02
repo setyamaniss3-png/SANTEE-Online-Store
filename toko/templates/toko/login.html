@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SANTEE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dce4a5, #c6ce69);
+            color: #343b0b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 6px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #c6ce69;
+            border-color: #849348;
+        }
+
+        button {
+            width: 100%;
+            background: #343b0b;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #596329;
+        }
+
+        a {
+            color: #596329;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        .errorlist {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">SANTEE</div>
+
+        <p class="tagline">
+            Minum Teh, Saatnya Santee.
+        </p>
+
+        <h2>Selamat Datang!</h2>
+
+        <p class="subtitle">
+            Masuk untuk memesan minuman favoritmu.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Masuk</button>
+        </form>
+
+        <div class="footer">
+            <p>
+                Belum punya akun?
+                <a href="{% url 'daftar' %}">Daftar sekarang</a>
+            </p>
+
+            <p>
+                <a href="{% url 'katalog' %}">
+                    Kembali ke Beranda
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

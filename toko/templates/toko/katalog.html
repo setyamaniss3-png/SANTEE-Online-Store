@@ -1,0 +1,877 @@
+{% load l10n static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTEE - Online Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #E8EDDC;
+            color: #343B0B;
+        }
+
+        /* NAVIGASI */
+
+        nav {
+            background: #343B0B;
+            color: white;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* LOGO SANTEE */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 78px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #C6CE69;
+        }
+
+        .username {
+            color: #DCE4A5;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: #C6CE69;
+            color: #343B0B;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* BANNER UTAMA */
+
+        .hero {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 65px 25px;
+            text-align: center;
+            border-radius: 28px;
+            background: linear-gradient(
+                135deg, #D5E1BA, #C4D29D
+            );
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #596329;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #343B0B;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #596329;
+        }
+
+        /* KATALOG PRODUK */
+
+        .menu-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #69715C;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #69715C;
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                3, minmax(0, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .produk-card {
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+            border-radius: 20px;
+            padding: 16px;
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .produk-card:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* FOTO PRODUK */
+
+        .foto-produk {
+            height: 235px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .foto-produk img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: 0.3s;
+            filter: drop-shadow(
+                0 12px 10px rgba(52,59,11,0.12)
+            );
+        }
+
+        .produk-card:hover .foto-produk img {
+            transform: scale(1.05);
+        }
+
+        .foto-produk p {
+            color: #69715C;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* INFORMASI PRODUK */
+
+        .produk-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+            padding: 12px 5px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #D6E4C2;
+            color: #526B20;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .produk-info h3 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .harga {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .btn-pesan {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: transparent;
+            color: #343B0B;
+            border: 1px solid #343B0B;
+            padding: 12px 8px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: auto;
+            transition: 0.3s;
+        }
+
+        .btn-pesan:hover {
+            background: #343B0B;
+            color: white;
+        }
+
+        .plus {
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .kosong {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px;
+            color: #69715C;
+        }
+
+        /* NOTIFIKASI */
+
+        .notifikasi {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .pesan {
+            background: #D6E4C2;
+            color: #343B0B;
+            border: 1px solid #B9CBA0;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* TENTANG SANTEE */
+
+        .tentang {
+            background: #D9E2C9;
+            text-align: center;
+            padding: 55px 25px;
+        }
+
+        .tentang span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #596329;
+        }
+
+        .tentang h2 {
+            font-size: 28px;
+            margin: 12px 0 20px;
+        }
+
+        .tentang p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #596329;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #343B0B;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            line-height: 1.9;
+        }
+
+        footer h3 {
+            font-size: 24px;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #DCE4A5;
+        }
+
+        /* TAMPILAN TABLET */
+
+        @media (max-width: 900px) {
+            .hero {
+                margin: 20px;
+            }
+
+            .produk-grid {
+                gap: 15px;
+            }
+
+            .foto-produk {
+                height: 200px;
+            }
+        }
+
+        /* TAMPILAN HP */
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 15px;
+                justify-content: center;
+            }
+
+            .logo img {
+                height: 65px;
+                width: auto;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            nav a, .username {
+                font-size: 12px;
+            }
+
+            .hero {
+                margin: 15px;
+                padding: 40px 18px;
+                border-radius: 20px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .menu-section {
+                padding: 35px 15px;
+            }
+
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+            .produk-grid {
+                grid-template-columns: repeat(
+                    2, minmax(0, 1fr)
+                );
+                gap: 12px;
+            }
+
+            .produk-card {
+                padding: 8px;
+            }
+
+            .foto-produk {
+                height: 170px;
+                padding: 10px;
+            }
+
+            .produk-info {
+                padding: 8px 3px;
+            }
+
+            .produk-info h3 {
+                font-size: 16px;
+            }
+
+            .harga {
+                font-size: 17px;
+                margin-bottom: 13px;
+            }
+
+            .btn-pesan {
+                font-size: 11px;
+                padding: 10px 5px;
+            }
+
+            .status {
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    
+        /* KATEGORI PRODUK */
+
+        .kategori-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn-kategori {
+            background: #D9E2C9;
+            color: #343B0B;
+            border: 1px solid transparent;
+            padding: 12px 23px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-kategori.aktif,
+        .btn-kategori:hover {
+            background: #343B0B;
+            color: white;
+        }
+
+        .produk-card[hidden],
+        .kategori-kosong[hidden],
+        .kosong[hidden] {
+            display: none !important;
+        }
+
+        .kategori-kosong {
+            text-align: center;
+            padding: 50px 15px;
+            color: #69715C;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .kategori-menu {
+                gap: 8px;
+            }
+
+            .btn-kategori {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+
+    <nav>
+
+        <a href="{% url 'katalog' %}" class="logo">
+
+            <img
+                src="{% static 'toko/images/logo.png' %}"
+                alt="Logo SANTEE"
+            >
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'katalog' %}">
+                Beranda
+            </a>
+
+            <a href="#menu">
+                Menu
+            </a>
+
+            <a href="#tentang">
+                Tentang Kami
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'riwayat' %}">
+                    Pesanan Saya
+                </a>
+
+                <span class="username">
+                    Halo, {{ user.username }}!
+                </span>
+
+                {% if user.is_staff %}
+
+                    <a href="/admin/">Admin</a>
+
+                {% endif %}
+
+                <form method="POST"
+                      action="{% url 'keluar' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn-logout">
+                        Keluar
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'masuk' %}">
+                    Masuk
+                </a>
+
+                <a href="{% url 'daftar' %}">
+                    Daftar
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- NOTIFIKASI -->
+
+    {% if messages %}
+
+        <div class="notifikasi">
+
+            {% for message in messages %}
+
+                <div class="pesan">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <!-- BANNER UTAMA -->
+
+    <section class="hero">
+
+        <h1>
+            Saatnya Santai,<br>
+            Saatnya Santee.
+        </h1>
+
+        <p>
+            Beragam pilihan rasa untuk melengkapi
+            setiap cerita dan suasana.
+        </p>
+
+        <a href="#menu" class="btn">
+            Jelajahi Menu
+        </a>
+
+    </section>
+
+    <!-- KATALOG PRODUK -->
+
+    <section class="menu-section" id="menu">
+
+        <div class="section-title">
+
+            <span>FRESH EVERY DAY</span>
+
+            <h2>Our Special Menu</h2>
+
+            <p>
+                Temukan favoritmu bersama SANTEE.
+            </p>
+
+        </div>
+
+        
+        <div class="kategori-menu">
+
+            <button type="button"
+                    class="btn-kategori aktif"
+                    data-filter="tea"
+                    aria-pressed="true">
+                Tea
+            </button>
+
+            <button type="button"
+                    class="btn-kategori"
+                    data-filter="coffee"
+                    aria-pressed="false">
+                Coffee
+            </button>
+
+            <button type="button"
+                    class="btn-kategori"
+                    data-filter="milkshake"
+                    aria-pressed="false">
+                Milkshake
+            </button>
+
+            <button type="button"
+                    class="btn-kategori"
+                    data-filter="ube_cheese"
+                    aria-pressed="false">
+                Ube Cheese
+            </button>
+
+            <button type="button"
+                    class="btn-kategori"
+                    data-filter="dessert"
+                    aria-pressed="false">
+                Dessert
+            </button>
+
+        </div>
+
+        <p class="kategori-kosong" hidden>
+            Belum ada menu pada kategori ini.
+        </p>
+
+<div class="produk-grid">
+
+            {% for item in produk %}
+
+                <div class="produk-card" data-kategori="{{ item.kategori }}">
+
+                    <div class="foto-produk">
+
+                        {% if item.foto %}
+
+                            <img
+                                src="{{ item.foto.url }}"
+                                alt="{{ item.nama }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <p>Foto belum tersedia</p>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="produk-info">
+
+                        <span class="status">
+                            Tersedia
+                        </span>
+
+                        <h3>{{ item.nama }}</h3>
+
+                        <p class="harga"
+                           data-angka="{{ item.harga|unlocalize }}">
+
+                            Rp{{ item.harga }}
+
+                        </p>
+
+                        {% if user.is_authenticated %}
+
+                            <a href="{% url 'pesan' item.id %}"
+                               class="btn-pesan">
+
+                                <span class="plus">+</span>
+
+                                Pesan Sekarang
+
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'masuk' %}"
+                               class="btn-pesan">
+
+                                Login untuk Memesan
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="kosong">
+                    Belum ada menu yang tersedia.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- TENTANG SANTEE -->
+
+    <section class="tentang" id="tentang">
+
+        <span>OUR STORY</span>
+
+        <h2>Tentang SANTEE</h2>
+
+        <p>
+            SANTEE hadir dengan beragam pilihan
+            minuman dan dessert yang memadukan
+            cita rasa, kualitas, dan kebahagiaan.
+            Temukan favoritmu dan nikmati setiap
+            momen bersama SANTEE.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>SANTEE</h3>
+
+        <p>Saatnya Santai, Saatnya Santee.</p>
+
+    </footer>
+
+    <!-- FORMAT HARGA RUPIAH -->
+
+    <script>
+
+        document.querySelectorAll(".harga").forEach(
+            function(el) {
+
+                const angka = Number(el.dataset.angka);
+
+                if (Number.isFinite(angka)) {
+
+                    el.textContent =
+                        "Rp" + angka.toLocaleString("id-ID");
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+<script>
+
+    const tombolKategori =
+        document.querySelectorAll(".btn-kategori");
+
+    const kartuProduk =
+        document.querySelectorAll(".produk-card");
+
+    const kategoriKosong =
+        document.querySelector(".kategori-kosong");
+
+    function tampilkanKategori(kategori) {
+
+        let jumlahTampil = 0;
+
+        kartuProduk.forEach(function(produk) {
+
+            const cocok =
+                produk.dataset.kategori === kategori;
+
+            produk.hidden = !cocok;
+
+            if (cocok) {
+                jumlahTampil++;
+            }
+
+        });
+
+        kategoriKosong.hidden = jumlahTampil > 0;
+
+        const pesanAwal =
+            document.querySelector(".produk-grid .kosong");
+
+        if (pesanAwal) {
+            pesanAwal.hidden = true;
+        }
+
+    }
+
+    tombolKategori.forEach(function(tombol) {
+
+        tombol.addEventListener("click", function() {
+
+            tombolKategori.forEach(function(btn) {
+
+                btn.classList.remove("aktif");
+
+                btn.setAttribute(
+                    "aria-pressed", "false"
+                );
+
+            });
+
+            tombol.classList.add("aktif");
+
+            tombol.setAttribute(
+                "aria-pressed", "true"
+            );
+
+            tampilkanKategori(
+                tombol.dataset.filter
+            );
+
+        });
+
+    });
+
+    tampilkanKategori("tea");
+
+</script>
+
+</body>
+</html>

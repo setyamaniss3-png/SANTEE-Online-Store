@@ -1,0 +1,128 @@
+[
+{
+  "model": "toko.produk",
+  "pk": 1,
+  "fields": {
+    "kategori": "tea",
+    "nama": "Teh Hijau",
+    "harga": 4000,
+    "stok": 9900,
+    "deskripsi": "Minuman teh hijau yang segar dan nikmat, cocok menemani aktivitas sehari-hari.",
+    "foto": "produk/teh_ijo_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-01T15:04:46.288Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 2,
+  "fields": {
+    "kategori": "tea",
+    "nama": "Teh Telang",
+    "harga": 4000,
+    "stok": 10000,
+    "deskripsi": "Minuman teh bunga telang dengan warna biru alami dan cita rasa menyegarkan, cocok dinikmati kapan saja.",
+    "foto": "produk/teh_telang_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-01T15:06:09.169Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 3,
+  "fields": {
+    "kategori": "tea",
+    "nama": "Teh Jasmine",
+    "harga": 4000,
+    "stok": 1000,
+    "deskripsi": "Es teh melati dengan aroma harum dan rasa manis yang menyegarkan.",
+    "foto": "produk/es_jasmine_ori_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-01T16:26:30.318Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 4,
+  "fields": {
+    "kategori": "milkshake",
+    "nama": "Choco",
+    "harga": 10000,
+    "stok": 10000,
+    "deskripsi": "Milkshake cokelat dengan cita rasa manis, creamy, dan menyegarkan.",
+    "foto": "produk/milkshake_choco_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:46:04.319Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 5,
+  "fields": {
+    "kategori": "dessert",
+    "nama": "CheeseCuit",
+    "harga": 12000,
+    "stok": 20,
+    "deskripsi": "Dessert lembut dan creamy dengan keju cita rasa manis yang nikmat",
+    "foto": "produk/dessert_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:48:54.508Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 6,
+  "fields": {
+    "kategori": "coffee",
+    "nama": "Americano",
+    "harga": 8000,
+    "stok": 100000,
+    "deskripsi": "Kopi dengan cita rasa khas yang menyegarkan dan aroma yang nikmat.",
+    "foto": "produk/americano_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:51:12.559Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 7,
+  "fields": {
+    "kategori": "ube_cheese",
+    "nama": "Ubee Cheese",
+    "harga": 15000,
+    "stok": 1000,
+    "deskripsi": "Perpaduan ubi ungu dengan keju creamy yang menghasilkan cita rasa manis dan gurih.",
+    "foto": "produk/ubee_keju_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:54:54.271Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 8,
+  "fields": {
+    "kategori": "ube_cheese",
+    "nama": "Ubee Choco",
+    "harga": 15000,
+    "stok": 10000,
+    "deskripsi": "Perpaduan ubi ungu dan cokelat yang lembut, creamy, dan nikmat.",
+    "foto": "produk/ubee_choco_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:55:33.064Z"
+  }
+},
+{
+  "model": "toko.produk",
+  "pk": 9,
+  "fields": {
+    "kategori": "ube_cheese",
+    "nama": "Ube Matcha",
+    "harga": 15000,
+    "stok": 10000,
+    "deskripsi": "Perpaduan ubi ungu dengan matcha yang menghadirkan cita rasa unik dan menyegarkan.",
+    "foto": "produk/ubee_matcha_santee.png",
+    "tersedia": true,
+    "tanggal_dibuat": "2026-12-02T04:56:08.321Z"
+  }
+}
+]
